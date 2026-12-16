@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>সুস্থ হেলথ</title>
+<meta name="theme-color" content="#d7263d">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--card:light-dark(#f6f3f3,#1d1d21);--ink:light-dark(#1b1b1f,#f1eeee);--mute:light-dark(#6b6670,#a9a3ad);--red:#d7263d;--teal:light-dark(#0f766e,#2dd4bf);--line:light-dark(#e6e0e0,#2c2c31)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri","Hind",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0}
+button,input{font:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:0 20px;font-weight:600;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn{background:var(--red);color:#fff;width:100%;font-size:18px}
+.ghost{background:var(--card);color:var(--ink)}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 96px}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px}
+.mute{color:var(--mute);font-size:14px}
+.disc{color:var(--mute);font-size:13px;line-height:1.5;text-align:center;margin:22px auto 0;max-width:460px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== ভাষা বাছাই ===== -->
+<style>
+#lang{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 16px;background:var(--red);color:#fff;text-align:center}
+#lang .names{font-size:20px;line-height:1.5;opacity:.95;margin:8px 0 28px}
+#lang .names b{display:block;font-size:34px;line-height:1.2}
+.langs{display:grid;gap:12px;max-width:360px;width:100%;margin:0 auto}
+.langs button{background:#fff;color:#1b1b1f;font-size:22px;min-height:60px}
+.langs button span{display:block;font-size:13px;font-weight:400;color:#6b6670;line-height:1}
+</style>
+<section id="lang" class="hide">
+  <svg width="64" height="64" viewBox="0 0 24 24" fill="#fff" style="margin:0 auto" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+  <div class="names"><b>সুস্থ হেলথ</b>स्वस्थ हेल्थ · Sustho Health</div>
+  <p style="margin:0 0 12px">ভাষা বেছে নিন · भाषा चुनें · Choose language</p>
+  <div class="langs">
+    <button data-l="bn">বাংলা<span>Bengali</span></button>
+    <button data-l="hi">हिन्दी<span>Hindi</span></button>
+    <button data-l="en">English<span>ইংরেজি · अंग्रेज़ी</span></button>
+  </div>
+</section>
+
+<!-- ===== লগইন ===== -->
+<style>
+#login{min-height:100vh;display:flex;flex-direction:column}
+#login .top{background:var(--red);color:#fff;padding:24px 20px 70px;text-align:center}
+#login .top h1{font-size:42px}
+.chg{background:rgba(255,255,255,.2);color:#fff;min-height:40px;font-size:14px;padding:0 14px;display:block;margin:0 0 14px auto}
+#login form{max-width:460px;width:100%;margin:-44px auto 0}
+#login .inner{padding:0 16px 32px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=email]{width:100%;min-height:50px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toggle button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.toggle button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:6px}
+</style>
+<section id="login" class="hide">
+  <div class="top">
+    <button class="chg" id="chgLang1" type="button" data-i="lang"></button>
+    <svg width="60" height="60" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+    <h1 data-i="appName"></h1>
+    <p data-i="tagline"></p>
+  </div>
+  <div class="inner">
+  <form id="lf" class="card" novalidate>
+    <h2 style="font-size:24px" data-i="start"></h2>
+    <label for="fName" data-i="name"></label>
+    <input id="fName" type="text" autocomplete="name" data-ip="namePh">
+    <label for="fPlace" data-i="place"></label>
+    <input id="fPlace" type="text" autocomplete="address-level2" data-ip="placePh">
+    <label data-i="contact"></label>
+    <div class="toggle">
+      <button type="button" id="tPhone" class="on" data-i="phone"></button>
+      <button type="button" id="tEmail" data-i="email"></button>
+    </div>
+    <input id="fContact" type="tel" inputmode="numeric" autocomplete="tel" style="margin-top:10px">
+    <div class="err" id="lerr"></div>
+    <button class="btn" type="submit" data-i="enter"></button>
+    <p class="mute" style="text-align:center;margin-bottom:0" data-i="noOtp"></p>
+  </form>
+  <p class="disc" data-i="disclaimer"></p>
+  </div>
+</section>
+
+<!-- ===== অনুমতি ===== -->
+<style>
+#perm .pc{display:flex;gap:14px;align-items:flex-start}
+#perm .ic{flex:none;width:52px;height:52px;border-radius:16px;background:var(--red);color:#fff;display:grid;place-items:center}
+#perm .ic svg{width:28px;height:28px}
+#perm h3{margin:0;font-size:19px;line-height:1.2}
+#perm p{margin:4px 0 10px}
+.st{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border-radius:20px;background:var(--bg);color:var(--mute);margin-bottom:10px}
+.st.ok{background:var(--teal);color:#fff}.st.bad{background:var(--red);color:#fff}
+.pbtn{background:var(--teal);color:#fff;width:100%}
+.help{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.help ol{margin:4px 0 0;padding-left:20px}
+#httpsWarn{background:#fff3cd;color:#5c4400;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
+</style>
+<section id="perm" class="hide">
+<div class="wrap" style="padding-bottom:32px">
+  <h1 style="font-size:30px;margin-top:8px" data-i="pTitle"></h1>
+  <p class="mute" style="margin:6px 0 0" data-i="pIntro"></p>
+  <div id="httpsWarn" class="hide" data-i="pHttps"></div>
+
+  <div class="card"><div class="pc">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+    <div style="flex:1">
+      <h3 data-i="pCam"></h3><p class="mute" data-i="pCamD"></p>
+      <span class="st" id="stCam"></span>
+      <button class="pbtn" id="bCam" data-i="allow"></button>
+      <div class="help hide" id="hCam"><b data-i="blockedT"></b><ol><li data-i="blk1"></li><li data-i="blk2"></li><li data-i="blk3"></li></ol></div>
+    </div></div></div>
+
+  <div class="card"><div class="pc">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+    <div style="flex:1">
+      <h3 data-i="pFlash"></h3><p class="mute" data-i="pFlashD"></p>
+      <span class="st" id="stFlash"></span>
+      <button class="pbtn" id="bFlash" data-i="test"></button>
+    </div></div></div>
+
+  <div class="card"><div class="pc">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="8" cy="7" rx="3" ry="4.5"/><ellipse cx="16" cy="13" rx="3" ry="4.5"/><rect x="6" y="12.5" width="4" height="3" rx="1.5"/><rect x="14" y="18.5" width="4" height="3" rx="1.5"/></svg></div>
+    <div style="flex:1">
+      <h3 data-i="pMot"></h3><p class="mute" data-i="pMotD"></p>
+      <span class="st" id="stMot"></span>
+      <button class="pbtn" id="bMot" data-i="allow"></button>
+    </div></div></div>
+
+  <button class="btn" id="pDone" style="margin-top:18px" data-i="pCont"></button>
+  <p class="mute" style="text-align:center" data-i="pLater"></p>
+</div>
+</section>
+
+<!-- ===== মূল অ্যাপ ===== -->
+<style>
+header.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header.bar h1{font-size:28px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;padding:0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;color:var(--mute);border-radius:0;font-size:14px;min-height:62px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--red)}
+</style>
+<section id="app" class="hide">
+<div class="wrap">
+  <header class="bar">
+    <div><div class="mute" id="hello"></div><h1 id="tabTitle"></h1></div>
+    <div style="display:flex;gap:8px;align-items:center"><button class="chip" id="premChip"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg><span id="premChipT"></span></button>
+    <button class="av" id="avatar" aria-label="Profile"></button></div>
+  </header>
+
+  <!-- হার্টবিট -->
+  <style>
+  .hero{background:var(--red);color:#fff;border-radius:24px;padding:22px;margin-top:14px;text-align:center}
+  .bpm{font-size:84px;font-weight:700;line-height:1}
+  .heart{width:70px;height:70px;margin:0 auto 6px;transition:transform .15s}
+  .heart.beat{transform:scale(1.18)}
+  #wave{width:100%;height:90px;display:block;margin-top:12px}
+  .ring{height:8px;background:rgba(255,255,255,.3);border-radius:8px;margin-top:12px;overflow:hidden}
+  .ring i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+  .stat{background:var(--card);border-radius:18px;padding:14px}
+  .stat b{display:block;font-size:30px;line-height:1.1}
+  .steps-how{margin:0;padding-left:20px}
+  </style>
+  <div id="t-heart">
+    <div class="hero">
+      <svg class="heart" id="heartIcon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+      <div class="bpm" id="bpm">--</div>
+      <div data-i="bpmUnit"></div>
+      <canvas id="wave"></canvas>
+      <div class="ring"><i id="prog"></i></div>
+      <p id="hStatus" style="margin:10px 0 0"></p>
+    </div>
+    <button class="btn" id="hBtn" style="margin-top:14px"></button><p class="uses" id="uHeart"></p>
+    <div class="stats">
+      <div class="stat"><span class="mute" data-i="stressL"></span><b id="stress">--</b></div>
+      <div class="stat"><span class="mute">HRV (RMSSD)</span><b id="hrv">--</b></div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:20px" data-i="howT"></h2>
+      <ol class="steps-how"><li data-i="how1"></li><li data-i="how2"></li><li data-i="how3"></li></ol>
+      <p class="mute" style="margin-bottom:0" data-i="howNote"></p>
+    </div>
+    <video id="vid" playsinline muted class="hide"></video>
+    <canvas id="cap" width="40" height="40" class="hide"></canvas>
+  </div>
+
+  <!-- হাঁটা -->
+  <style>
+  .big{display:grid;place-items:center;margin-top:14px}
+  .big svg{width:min(260px,70vw);height:auto;grid-area:1/1}
+  .big .in{grid-area:1/1;text-align:center}
+  .big .in b{font-size:52px;display:block;line-height:1}
+  </style>
+  <div id="t-steps" class="hide">
+    <div class="big">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="stepArc" cx="60" cy="60" r="52" fill="none" stroke="var(--teal)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .4s"/></svg>
+      <div class="in"><b id="stepN">0</b><span class="mute"><span data-i="goalL"></span> <span id="goalN"></span></span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="mute" data-i="distL"></span><b id="dist"></b></div>
+      <div class="stat"><span class="mute" data-i="kcalL"></span><b id="kcal">0</b></div>
+    </div>
+    <button class="btn" id="sBtn" style="margin-top:14px"></button><p class="uses" id="uSteps"></p>
+    <button class="ghost" id="sReset" style="margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span data-i="sReset"></span></button>
+    <div id="undoBar" class="hide" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:14px;padding:6px 6px 6px 14px;margin-top:10px"><span data-i="sResetDone"></span><button id="sUndo" style="background:var(--teal);color:#fff;min-height:40px" data-i="sUndo"></button></div>
+    <p class="mute" id="sNote"></p>
+  </div>
+
+  <!-- শ্বাস -->
+  <style>
+  .breath{display:grid;place-items:center;height:300px;margin-top:14px}
+  .orb{width:120px;height:120px;border-radius:50%;background:var(--teal);opacity:.9;grid-area:1/1;transition:transform 4s ease-in-out}
+  .orb.big2{transform:scale(2)}
+  .orbTxt{grid-area:1/1;color:#fff;font-weight:700;font-size:20px;z-index:1}
+  </style>
+  <div id="t-breath" class="hide">
+    <div class="card" style="text-align:center">
+      <h2 style="font-size:22px" data-i="breathT"></h2>
+      <p class="mute" style="margin:6px 0 0" data-i="breathD"></p>
+      <div class="breath"><div class="orb" id="orb"></div><div class="orbTxt" id="orbTxt"></div></div>
+      <div class="mute" id="bTime"></div>
+    </div>
+    <button class="btn" id="bBtn" style="margin-top:14px"></button><p class="uses" id="uBreath"></p>
+  </div>
+
+  <!-- ইতিহাস -->
+  <style>
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border:0}
+  .row b{font-size:24px;color:var(--red)}
+  </style>
+  <div id="t-hist" class="hide">
+    <div class="card">
+      <h2 style="font-size:20px" data-i="histT"></h2>
+      <div id="histList"></div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:20px" data-i="profT"></h2>
+      <div id="profInfo" style="margin-top:8px"></div>
+      <button class="ghost" id="openPerm" style="margin-top:12px;width:100%;background:var(--bg)" data-i="pTitle"></button>
+      <button class="ghost" id="chgLang2" style="margin-top:12px;width:100%;background:var(--bg)" data-i="lang"></button>
+      <button class="ghost" id="logout" style="margin-top:10px;width:100%;background:var(--bg)" data-i="logout"></button>
+    </div>
+  </div>
+
+  <p class="disc" data-i="disclaimer"></p>
+</div>
+
+<nav>
+  <button data-t="heart" class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg><span data-i="tab_heart"></span></button>
+  <button data-t="steps"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="8" cy="7" rx="3" ry="4.5"/><ellipse cx="16" cy="13" rx="3" ry="4.5"/><rect x="6" y="12.5" width="4" height="3" rx="1.5"/><rect x="14" y="18.5" width="4" height="3" rx="1.5"/></svg><span data-i="tab_steps"></span></button>
+  <button data-t="breath"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg><span data-i="tab_breath"></span></button>
+  <button data-t="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i="tab_hist"></span></button>
+</nav>
+</section>
+
+<!-- ===== প্রিমিয়াম / বিজ্ঞাপন পপআপ ===== -->
+<style>
+.chip{min-height:40px;padding:0 12px;border-radius:20px;background:#f5b700;color:#3a2a00;display:flex;align-items:center;gap:6px;font-size:14px}
+.chip.on{background:var(--teal);color:#fff}
+.uses{text-align:center;font-size:14px;color:var(--mute);margin:8px 0 0}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+.sheet{background:var(--bg);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+@media(min-width:600px){#modal{align-items:center}.sheet{border-radius:24px}}
+.ptop{background:linear-gradient(135deg,#d7263d,#a4122a);color:#fff;border-radius:20px;padding:20px;text-align:center}
+.ptop .pr{font-size:56px;font-weight:700;line-height:1}
+.ben{list-style:none;padding:0;margin:16px 0}
+.ben li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:17px}
+.ben li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.free{background:var(--card);border-radius:14px;padding:10px 14px;font-size:15px}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:52px;border-radius:14px;font-weight:600;margin-top:14px}
+.adbox{border:1.5px dashed var(--line);border-radius:18px;min-height:220px;display:grid;place-items:center;text-align:center;padding:18px;margin:10px 0}
+.adtag{display:inline-block;font-size:13px;background:var(--card);color:var(--mute);padding:2px 10px;border-radius:10px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1b1b1f;color:#fff;padding:10px 18px;border-radius:24px;z-index:60;font-size:15px;max-width:90vw;text-align:center}
+</style>
+<div id="modal" class="hide"><div class="sheet" role="dialog" aria-modal="true" id="mBody"></div></div>
+<div id="toast" class="hide"></div>
+
+<script>
+{
+/* =====================================================
+   সেটিংস — এখানে নিজের তথ্য বসান
+   upiId: আপনার UPI আইডি (যেমন 'surojit@okaxis')।
+          ফাঁকা থাকলে পেমেন্ট বোতাম দেখাবে না।
+   ===================================================== */
+const CONFIG={
+  upiId:'',
+  payeeName:'Sustho Health',
+  price:9,          // টাকা, ১ বছরের জন্য
+  freePerDay:2,     // ফ্রি-তে প্রতিটা ফিচার দিনে কতবার
+  adOnUse:[2,4],    // কত নম্বর ব্যবহারে বিজ্ঞাপন দেখাবে
+  adSeconds:5,      // বিজ্ঞাপন কত সেকেন্ড পরে বন্ধ করা যাবে
+  premiumDays:365
+};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('sustho_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('sustho_'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('sustho_'+k)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+
+/* ---------- তিন ভাষার লেখা ---------- */
+const T={
+bn:{prem:'প্রিমিয়াম',premOnChip:'প্রিমিয়াম ✓',premT:'সুস্থ হেলথ প্রিমিয়াম',premPer:'১ বছরের জন্য',premB1:'কোনো বিজ্ঞাপন নেই',premB2:'হার্টবিট, হাঁটা আর শ্বাস — তিনটেই প্রতিদিন আনলিমিটেড, পুরো ১ বছর',freeD:'ফ্রি-তে: প্রতিটা ফিচার দিনে মাত্র ২ বার, দ্বিতীয় বারে বিজ্ঞাপন',payBtn:'UPI দিয়ে ₹৯ পেমেন্ট করুন',payTo:'UPI আইডি',payOff:'পেমেন্ট এখনো চালু করা হয়নি। শিগগিরই আসছে।',utrL:'পেমেন্টের পর UPI অ্যাপে যে ১২ সংখ্যার UTR / রেফারেন্স নম্বর দেখাবে, সেটা এখানে লিখুন',utrPh:'১২ সংখ্যার UTR নম্বর',activate:'প্রিমিয়াম চালু করুন',utrErr:'সঠিক ১২ সংখ্যার UTR নম্বর দিন',premOn:'আপনার প্রিমিয়াম চালু আছে',premTill:d=>'মেয়াদ '+d+' পর্যন্ত',close:'বন্ধ করুন',later:'এখন না',adLabel:'বিজ্ঞাপন',adWait:n=>n+' সেকেন্ড পরে বন্ধ করা যাবে',adSkip:'বন্ধ করে চালিয়ে যান',adNo:'বিজ্ঞাপন চান না? প্রিমিয়াম নিন',house:'মাত্র ₹৯-এ পুরো এক বছর — কোনো বিজ্ঞাপন নেই, আনলিমিটেড ব্যবহার।',limT:'আজকের ফ্রি ব্যবহার শেষ',limD:'এই ফিচারটা আজ ২ বার ব্যবহার করেছেন। আরও ব্যবহার করতে প্রিমিয়াম নিন, অথবা কাল আবার ২ বার পাবেন।',getPrem:'₹৯-এ প্রিমিয়াম নিন',usesLeft:n=>'আজ ফ্রি-তে বাকি: '+n+' / ২',unlim:'প্রিমিয়াম: আনলিমিটেড ব্যবহার',premDone:'প্রিমিয়াম চালু হয়েছে! ধন্যবাদ 🙏',sReset:'রিসেট করুন (০ থেকে শুরু)',sResetDone:'স্টেপ ০ করা হয়েছে',sUndo:'ফিরিয়ে আনুন',pTitle:'অনুমতি সেটিংস',pIntro:'অ্যাপ ঠিকমতো চালাতে নিচের অনুমতিগুলো দিন। প্রতিটা বোতাম টিপলে ফোন অনুমতি চাইবে, তখন "Allow" / "অনুমতি দিন" টিপুন।',pHttps:'অ্যাপটা এখন https লিংক থেকে খোলা হয়নি, তাই ফোন ক্যামেরা বা সেন্সরের অনুমতি চাইতেই দেবে না। অ্যাপটা অনলাইনে (যেমন Netlify) রেখে https লিংক থেকে খুলুন।',pCam:'ক্যামেরা',pCamD:'আঙুল রেখে হার্টবিট মাপতে লাগে। কোনো ছবি বা ভিডিও সেভ হয় না।',pFlash:'ফ্ল্যাশলাইট',pFlashD:'আঙুলে আলো ফেলে হার্টবিট আরও ঠিকভাবে মাপে। ক্যামেরার অনুমতির সঙ্গেই চলে।',pMot:'মোশন সেন্সর',pMotD:'হাঁটার সময় স্টেপ গুনতে লাগে।',allow:'অনুমতি দিন',test:'ফ্ল্যাশ পরীক্ষা করুন',stWait:'এখনো দেওয়া হয়নি',stOk:'✓ চালু আছে',stBad:'বন্ধ করা আছে',stNo:'এই ফোনে নেই',stCamFirst:'আগে ক্যামেরার অনুমতি দিন',stTry:'চেক করা হচ্ছে…',stFlashOk:'✓ ফ্ল্যাশ কাজ করছে',stFlashNo:'ফ্ল্যাশ চালানো যাচ্ছে না — আলোর দিকে মুখ করে মাপুন',blockedT:'আগে "Block" টিপে থাকলে এভাবে চালু করুন:',blk1:'Chrome-এ উপরের ঠিকানার পাশে 🔒 বা ⓘ চিহ্নে টিপুন।',blk2:'"Permissions" / "অনুমতি"-তে গিয়ে Camera আর Motion sensors "Allow" করুন।',blk3:'পেজটা রিফ্রেশ করে আবার "অনুমতি দিন" টিপুন।',pCont:'চালিয়ে যান',pLater:'চাইলে পরে প্রোফাইল থেকে আবার এখানে আসতে পারবেন।',appName:'সুস্থ হেলথ',tagline:'ফোন দিয়েই হার্টবিট, হাঁটা আর শ্বাস — সব এক জায়গায়',lang:'ভাষা: বাংলা',start:'শুরু করুন',name:'আপনার নাম',namePh:'যেমন: রাহুল দাস',place:'আপনার জায়গা (শহর / গ্রাম / জেলা)',placePh:'যেমন: দুর্গাপুর, পশ্চিম বর্ধমান',contact:'যোগাযোগ — যেকোনো একটা দিন',phone:'ফোন নম্বর',email:'ইমেইল',phonePh:'১০ সংখ্যার মোবাইল নম্বর',emailPh:'যেমন: nam@gmail.com',enter:'ঢুকুন',noOtp:'কোনো OTP লাগবে না। আপনার তথ্য শুধু এই ফোনেই থাকে।',errName:'দয়া করে আপনার নাম লিখুন',errPlace:'দয়া করে আপনার জায়গা লিখুন',errPhone:'সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন',errEmail:'সঠিক ইমেইল দিন',hello:'নমস্কার',tab_heart:'হার্টবিট',tab_steps:'হাঁটা',tab_breath:'শ্বাস',tab_hist:'ইতিহাস',bpmUnit:'বিট প্রতি মিনিট (BPM)',hIdle:'নিচের বোতাম টিপে মাপা শুরু করুন',measure:'হার্টবিট মাপুন',stop:'থামান',stressL:'স্ট্রেস (আনুমানিক)',howT:'কীভাবে মাপবেন',how1:'পেছনের ক্যামেরা আর ফ্ল্যাশের উপর তর্জনী আঙুল হালকা করে রাখুন।',how2:'চাপ দেবেন না, পুরো লেন্স যেন ঢাকা থাকে।',how3:'২৫ সেকেন্ড একদম স্থির থাকুন, কথা বলবেন না।',howNote:'ফ্ল্যাশ না জ্বললে ভালো আলোর দিকে মুখ করে বসুন।',noCam:'এই ব্রাউজারে ক্যামেরা চলে না। Chrome দিয়ে খুলুন।',camPerm:'ক্যামেরার অনুমতি দিন (অ্যাপটা https লিংক থেকে খুলতে হবে)',cover:'আঙুল দিয়ে ক্যামেরা আর ফ্ল্যাশ পুরো ঢাকুন',still:'স্থির থাকুন…',left:n=>'মাপা হচ্ছে… '+n+' সেকেন্ড বাকি',stopped:'থামানো হয়েছে',fail:'ঠিকমতো মাপা যায়নি। আঙুল স্থির রেখে আবার চেষ্টা করুন।',done:z=>'হয়ে গেছে! আপনার হার্টবিট '+z+' (বিশ্রামে সাধারণত ৬০–১০০)।',zLow:'বিশ্রামে একটু কম',zNorm:'স্বাভাবিক সীমার মধ্যে',zHigh:'বিশ্রামে একটু বেশি',sLow:'কম',sNorm:'স্বাভাবিক',sHigh:'বেশি',goalL:'আজকের লক্ষ্য',distL:'দূরত্ব',kcalL:'ক্যালোরি',km:'কিমি',sStart:'হাঁটা গোনা শুরু করুন',sStop:'গোনা থামান',sNote:'অ্যাপ খোলা থাকা অবস্থায় ফোন পকেটে বা হাতে নিয়ে হাঁটুন। স্ক্রিন বন্ধ হলে গোনা থেমে যায়।',sRun:'গোনা চলছে… অ্যাপ খোলা রেখে হাঁটুন।',sNo:'এই ডিভাইসে মোশন সেন্সর পাওয়া যায়নি।',sPerm:'মোশন সেন্সরের অনুমতি দিন।',breathT:'শান্ত শ্বাসের ব্যায়াম',breathD:'৪ সেকেন্ড শ্বাস নিন, ৬ সেকেন্ড ছাড়ুন। ২ মিনিট করলেই মন শান্ত হয়।',ready:'তৈরি?',bStart:'শুরু করুন',again:'আবার করুন',inhale:'শ্বাস নিন',exhale:'ছাড়ুন',great:'দারুণ!',histT:'হার্টবিটের রেকর্ড',noHist:'এখনো কোনো রেকর্ড নেই। প্রথম হার্টবিট মাপুন!',stressW:'স্ট্রেস',profT:'আপনার প্রোফাইল',logout:'লগআউট',phoneL:'ফোন',emailL:'ইমেইল',
+disclaimer:'সুস্থ হেলথ শুধু সাময়িকভাবে একটা মোটামুটি ধারণা দিয়ে সাহায্য করতে পারে। এর মাপ আনুমানিক, এটা কোনো ডাক্তারি যন্ত্র নয়, এবং এর ব্যবহার থেকে নেওয়া কোনো সিদ্ধান্ত বা কাজের দায় অ্যাপটি নেয় না। কোনো শারীরিক সমস্যা হলে অবশ্যই ডাক্তারের পরামর্শ নিন।'},
+hi:{prem:'प्रीमियम',premOnChip:'प्रीमियम ✓',premT:'स्वस्थ हेल्थ प्रीमियम',premPer:'1 साल के लिए',premB1:'कोई विज्ञापन नहीं',premB2:'धड़कन, चलना और साँस — तीनों रोज़ अनलिमिटेड, पूरे 1 साल',freeD:'फ़्री में: हर फ़ीचर दिन में सिर्फ़ 2 बार, दूसरी बार में विज्ञापन',payBtn:'UPI से ₹9 भुगतान करें',payTo:'UPI आईडी',payOff:'भुगतान अभी शुरू नहीं हुआ है। जल्द आ रहा है।',utrL:'भुगतान के बाद UPI ऐप में जो 12 अंकों का UTR / रेफ़रेंस नंबर दिखे, वह यहाँ लिखें',utrPh:'12 अंकों का UTR नंबर',activate:'प्रीमियम चालू करें',utrErr:'सही 12 अंकों का UTR नंबर दें',premOn:'आपका प्रीमियम चालू है',premTill:d=>d+' तक मान्य',close:'बंद करें',later:'अभी नहीं',adLabel:'विज्ञापन',adWait:n=>n+' सेकंड बाद बंद कर सकेंगे',adSkip:'बंद करके आगे बढ़ें',adNo:'विज्ञापन नहीं चाहिए? प्रीमियम लें',house:'सिर्फ़ ₹9 में पूरा एक साल — कोई विज्ञापन नहीं, अनलिमिटेड इस्तेमाल।',limT:'आज का फ़्री इस्तेमाल ख़त्म',limD:'यह फ़ीचर आज 2 बार इस्तेमाल हो चुका है। और इस्तेमाल के लिए प्रीमियम लें, या कल फिर 2 बार मिलेगा।',getPrem:'₹9 में प्रीमियम लें',usesLeft:n=>'आज फ़्री में बाकी: '+n+' / 2',unlim:'प्रीमियम: अनलिमिटेड इस्तेमाल',premDone:'प्रीमियम चालू हो गया! धन्यवाद 🙏',sReset:'रीसेट करें (0 से शुरू)',sResetDone:'कदम 0 कर दिए गए',sUndo:'वापस लाएँ',pTitle:'अनुमति सेटिंग्स',pIntro:'ऐप ठीक से चलाने के लिए नीचे की अनुमतियाँ दें। हर बटन दबाने पर फ़ोन अनुमति माँगेगा, तब "Allow" / "अनुमति दें" दबाएँ।',pHttps:'ऐप अभी https लिंक से नहीं खुला है, इसलिए फ़ोन कैमरा या सेंसर की अनुमति माँगने ही नहीं देगा। ऐप को ऑनलाइन (जैसे Netlify) रखकर https लिंक से खोलें।',pCam:'कैमरा',pCamD:'उँगली रखकर धड़कन मापने के लिए। कोई फ़ोटो या वीडियो सेव नहीं होता।',pFlash:'फ़्लैशलाइट',pFlashD:'उँगली पर रोशनी डालकर धड़कन ज़्यादा सही मापता है। कैमरे की अनुमति के साथ ही चलता है।',pMot:'मोशन सेंसर',pMotD:'चलते समय कदम गिनने के लिए।',allow:'अनुमति दें',test:'फ़्लैश जाँचें',stWait:'अभी नहीं दी गई',stOk:'✓ चालू है',stBad:'बंद है',stNo:'इस फ़ोन में नहीं है',stCamFirst:'पहले कैमरे की अनुमति दें',stTry:'जाँच हो रही है…',stFlashOk:'✓ फ़्लैश काम कर रहा है',stFlashNo:'फ़्लैश नहीं चल रहा — रोशनी की ओर बैठकर मापें',blockedT:'अगर पहले "Block" दबाया था तो ऐसे चालू करें:',blk1:'Chrome में ऊपर पते के पास 🔒 या ⓘ निशान दबाएँ।',blk2:'"Permissions" / "अनुमतियाँ" में Camera और Motion sensors को "Allow" करें।',blk3:'पेज रीफ़्रेश करके फिर "अनुमति दें" दबाएँ।',pCont:'आगे बढ़ें',pLater:'बाद में प्रोफ़ाइल से यहाँ फिर आ सकते हैं।',appName:'स्वस्थ हेल्थ',tagline:'फ़ोन से ही धड़कन, चलना और साँस — सब एक जगह',lang:'भाषा: हिन्दी',start:'शुरू करें',name:'आपका नाम',namePh:'जैसे: राहुल शर्मा',place:'आपकी जगह (शहर / गाँव / ज़िला)',placePh:'जैसे: पटना, बिहार',contact:'संपर्क — कोई एक दें',phone:'फ़ोन नंबर',email:'ईमेल',phonePh:'10 अंकों का मोबाइल नंबर',emailPh:'जैसे: naam@gmail.com',enter:'आगे बढ़ें',noOtp:'कोई OTP नहीं चाहिए। आपकी जानकारी सिर्फ़ इसी फ़ोन में रहती है।',errName:'कृपया अपना नाम लिखें',errPlace:'कृपया अपनी जगह लिखें',errPhone:'सही 10 अंकों का मोबाइल नंबर दें',errEmail:'सही ईमेल दें',hello:'नमस्ते',tab_heart:'धड़कन',tab_steps:'चलना',tab_breath:'साँस',tab_hist:'इतिहास',bpmUnit:'धड़कन प्रति मिनट (BPM)',hIdle:'नीचे बटन दबाकर मापना शुरू करें',measure:'धड़कन मापें',stop:'रोकें',stressL:'तनाव (अनुमानित)',howT:'कैसे मापें',how1:'पीछे के कैमरे और फ़्लैश पर तर्जनी उँगली हल्के से रखें।',how2:'दबाएँ नहीं, पूरा लेंस ढका रहे।',how3:'25 सेकंड बिल्कुल स्थिर रहें, बात न करें।',howNote:'फ़्लैश न जले तो अच्छी रोशनी की ओर बैठें।',noCam:'इस ब्राउज़र में कैमरा नहीं चलता। Chrome में खोलें।',camPerm:'कैमरे की अनुमति दें (ऐप https लिंक से खोलना होगा)',cover:'उँगली से कैमरा और फ़्लैश पूरा ढकें',still:'स्थिर रहें…',left:n=>'माप रहे हैं… '+n+' सेकंड बाकी',stopped:'रोक दिया गया',fail:'ठीक से माप नहीं हुआ। उँगली स्थिर रखकर फिर कोशिश करें।',done:z=>'हो गया! आपकी धड़कन '+z+' (आराम में आमतौर पर 60–100)।',zLow:'आराम में थोड़ी कम है',zNorm:'सामान्य सीमा में है',zHigh:'आराम में थोड़ी ज़्यादा है',sLow:'कम',sNorm:'सामान्य',sHigh:'ज़्यादा',goalL:'आज का लक्ष्य',distL:'दूरी',kcalL:'कैलोरी',km:'किमी',sStart:'कदम गिनना शुरू करें',sStop:'गिनती रोकें',sNote:'ऐप खुला रखकर फ़ोन जेब में या हाथ में लेकर चलें। स्क्रीन बंद होने पर गिनती रुक जाती है।',sRun:'गिनती चल रही है… ऐप खुला रखकर चलें।',sNo:'इस डिवाइस में मोशन सेंसर नहीं मिला।',sPerm:'मोशन सेंसर की अनुमति दें।',breathT:'शांत साँस का अभ्यास',breathD:'4 सेकंड साँस लें, 6 सेकंड छोड़ें। 2 मिनट करने से मन शांत होता है।',ready:'तैयार?',bStart:'शुरू करें',again:'फिर से करें',inhale:'साँस लें',exhale:'छोड़ें',great:'बहुत बढ़िया!',histT:'धड़कन का रिकॉर्ड',noHist:'अभी कोई रिकॉर्ड नहीं है। पहली बार धड़कन मापें!',stressW:'तनाव',profT:'आपकी प्रोफ़ाइल',logout:'लॉगआउट',phoneL:'फ़ोन',emailL:'ईमेल',
+disclaimer:'स्वस्थ हेल्थ केवल अस्थायी रूप से एक मोटा अंदाज़ा देकर मदद कर सकता है। इसके माप अनुमानित हैं, यह कोई चिकित्सा उपकरण नहीं है, और इसके उपयोग से लिए गए किसी भी निर्णय या काम की ज़िम्मेदारी ऐप की नहीं है। किसी भी शारीरिक समस्या में डॉक्टर से सलाह ज़रूर लें।'},
+en:{prem:'Premium',premOnChip:'Premium ✓',premT:'Sustho Health Premium',premPer:'for 1 year',premB1:'No ads',premB2:'Heartbeat, steps and breathing — all three unlimited every day for a full year',freeD:'Free: each feature only 2 times a day, with an ad on the 2nd',payBtn:'Pay ₹9 with UPI',payTo:'UPI ID',payOff:'Payments are not switched on yet. Coming soon.',utrL:'After paying, enter the 12-digit UTR / reference number shown in your UPI app',utrPh:'12-digit UTR number',activate:'Activate Premium',utrErr:'Enter a valid 12-digit UTR number',premOn:'Your Premium is active',premTill:d=>'Valid until '+d,close:'Close',later:'Not now',adLabel:'Ad',adWait:n=>'You can close this in '+n+' s',adSkip:'Close and continue',adNo:"Don't want ads? Get Premium",house:'Just ₹9 for a full year — no ads, unlimited use.',limT:"Today's free uses are over",limD:"You've used this feature 2 times today. Get Premium to keep using it, or come back tomorrow for 2 more.",getPrem:'Get Premium for ₹9',usesLeft:n=>'Free uses left today: '+n+' / 2',unlim:'Premium: unlimited use',premDone:'Premium is on! Thank you 🙏',sReset:'Reset (start from 0)',sResetDone:'Steps set to 0',sUndo:'Undo',pTitle:'Permission settings',pIntro:'Give the permissions below so the app works fully. Each button makes your phone ask for permission — tap "Allow".',pHttps:"The app isn't opened from an https link, so the phone won't even ask for camera or sensor permission. Put the app online (e.g. Netlify) and open it from its https link.",pCam:'Camera',pCamD:'Needed to measure heartbeat with your finger. No photo or video is saved.',pFlash:'Flashlight',pFlashD:'Lights up your finger for a more accurate reading. Works along with camera permission.',pMot:'Motion sensor',pMotD:'Needed to count steps while you walk.',allow:'Allow',test:'Test flash',stWait:'Not given yet',stOk:'✓ On',stBad:'Blocked',stNo:'Not on this phone',stCamFirst:'Allow camera first',stTry:'Checking…',stFlashOk:'✓ Flash works',stFlashNo:"Flash can't be turned on — measure facing a good light",blockedT:'If you tapped "Block" earlier, turn it on like this:',blk1:'In Chrome, tap the 🔒 or ⓘ icon next to the address bar.',blk2:'Open "Permissions" and set Camera and Motion sensors to "Allow".',blk3:'Refresh the page and tap "Allow" again.',pCont:'Continue',pLater:'You can come back here later from your profile.',appName:'Sustho Health',tagline:'Heartbeat, steps and breathing — all from your phone',lang:'Language: English',start:'Get started',name:'Your name',namePh:'e.g. Rahul Das',place:'Your place (city / village / district)',placePh:'e.g. Durgapur, West Bengal',contact:'Contact — give any one',phone:'Phone number',email:'Email',phonePh:'10-digit mobile number',emailPh:'e.g. name@gmail.com',enter:'Continue',noOtp:'No OTP needed. Your details stay only on this phone.',errName:'Please enter your name',errPlace:'Please enter your place',errPhone:'Enter a valid 10-digit mobile number',errEmail:'Enter a valid email',hello:'Hello',tab_heart:'Heart',tab_steps:'Steps',tab_breath:'Breathe',tab_hist:'History',bpmUnit:'beats per minute (BPM)',hIdle:'Tap the button below to start measuring',measure:'Measure heartbeat',stop:'Stop',stressL:'Stress (estimate)',howT:'How to measure',how1:'Gently place your index finger over the back camera and flash.',how2:"Don't press hard; keep the whole lens covered.",how3:"Stay completely still for 25 seconds and don't talk.",howNote:"If the flash doesn't turn on, sit facing a good light.",noCam:"This browser can't use the camera. Open it in Chrome.",camPerm:'Allow camera access (the app must be opened from an https link)',cover:'Cover the camera and flash fully with your finger',still:'Hold still…',left:n=>'Measuring… '+n+' seconds left',stopped:'Stopped',fail:"Couldn't get a clear reading. Keep your finger still and try again.",done:z=>'Done! Your heart rate is '+z+' (usually 60–100 at rest).',zLow:'a little low for rest',zNorm:'in the normal range',zHigh:'a little high for rest',sLow:'Low',sNorm:'Normal',sHigh:'High',goalL:"Today's goal",distL:'Distance',kcalL:'Calories',km:'km',sStart:'Start counting steps',sStop:'Stop counting',sNote:'Keep the app open and walk with your phone in your pocket or hand. Counting stops when the screen turns off.',sRun:'Counting… keep the app open while you walk.',sNo:'No motion sensor found on this device.',sPerm:'Please allow motion sensor access.',breathT:'Calm breathing',breathD:'Breathe in for 4 seconds, out for 6. Two minutes helps you calm down.',ready:'Ready?',bStart:'Start',again:'Do it again',inhale:'Breathe in',exhale:'Breathe out',great:'Well done!',histT:'Heartbeat records',noHist:'No records yet. Measure your first heartbeat!',stressW:'Stress',profT:'Your profile',logout:'Log out',phoneL:'Phone',emailL:'Email',
+disclaimer:'Sustho Health can only help with a rough, temporary idea. Its readings are approximate, it is not a medical device, and the app takes no responsibility for any decision or action based on it. For any health problem, please consult a doctor.'}};
+const LOC={bn:'bn-IN',hi:'hi-IN',en:'en-IN'};
+let L=store.get('lang',null);
+const t=k=>(T[L]||T.bn)[k];
+const num=n=>L==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
+
+function applyLang(){
+  document.documentElement.lang=L;document.title=t('appName');
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
+  setMode(mode,true);
+  if(!running){$('hStatus').textContent=t('hIdle');$('hBtn').textContent=t('measure')}else $('hBtn').textContent=t('stop');
+  $('sBtn').textContent=t(counting?'sStop':'sStart');$('sNote').textContent=t(counting?'sRun':'sNote');
+  if(!bTimer){$('orbTxt').textContent=t('ready');$('bTime').textContent=fmtTime(120);$('bBtn').textContent=t('bStart')}else $('bBtn').textContent=t('stop');
+  if(lastRes){$('stress').textContent=stressOf(lastRes.rmssd)}
+  show(curTab);fillUser();renderSteps();renderHist();renderPerm();renderUses()}
+
+/* ---------- ভাষা বাছাই স্ক্রিন ---------- */
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;store.set('lang',L);route()});
+const pickLang=()=>{$('lang').classList.remove('hide');$('login').classList.add('hide');$('app').classList.add('hide')};
+$('chgLang1').onclick=pickLang;$('chgLang2').onclick=pickLang;
+
+/* ---------- লগইন ---------- */
+let mode='phone';
+function setMode(m,keep){mode=m;$('tPhone').classList.toggle('on',m==='phone');$('tEmail').classList.toggle('on',m==='email');
+  const c=$('fContact');if(!keep){c.value='';$('lerr').textContent=''}
+  if(m==='phone'){c.type='tel';c.inputMode='numeric';c.placeholder=t('phonePh');c.autocomplete='tel'}
+  else{c.type='email';c.inputMode='email';c.placeholder=t('emailPh');c.autocomplete='email'}}
+$('tPhone').onclick=()=>setMode('phone');$('tEmail').onclick=()=>setMode('email');
+$('lf').addEventListener('submit',e=>{e.preventDefault();
+  const name=$('fName').value.trim(),place=$('fPlace').value.trim();let c=$('fContact').value.trim();
+  const err=k=>{$('lerr').textContent=t(k)};
+  if(name.length<2)return err('errName');
+  if(place.length<2)return err('errPlace');
+  if(mode==='phone'){c=c.replace(/[\s-]/g,'').replace(/^(\+91|0)/,'');if(!/^[6-9]\d{9}$/.test(c))return err('errPhone')}
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c))return err('errEmail');
+  store.set('user',{name,place,mode,contact:c,since:Date.now()});route()});
+function fillUser(){const u=store.get('user',null);if(!u)return;
+  $('hello').textContent=t('hello')+', '+u.name.split(' ')[0];$('avatar').textContent=u.name.trim()[0].toUpperCase();
+  $('profInfo').innerHTML=`<div><b>${esc(u.name)}</b></div><div class="mute">${esc(u.place)}</div><div class="mute">${u.mode==='phone'?t('phoneL')+': +91 ':t('emailL')+': '}${esc(u.contact)}</div>`+(prem()?`<div style="margin-top:6px;color:var(--teal);font-weight:600">${t('premOn')} · ${t('premTill')(esc(fmtDate(prem().until)))}</div>`:'')}
+$('logout').onclick=()=>{store.del('user');location.reload()};
+$('avatar').onclick=()=>show('hist');
+
+function route(){
+  const u=store.get('user',null),done=store.get('permDone',false);
+  const scr=!L?'lang':!u?'login':!done?'perm':'app';
+  ['lang','login','perm','app'].forEach(x=>$(x).classList.toggle('hide',x!==scr));
+  if(L)applyLang();scrollTo(0,0)}
+
+/* ---------- অনুমতি ---------- */
+const P={cam:'wait',flash:'wait',mot:store.get('motOk',false)?'ok':'wait'};
+function setSt(id,txt,cls){const e=$(id);e.textContent=txt;e.className='st'+(cls?' '+cls:'')}
+function renderPerm(){
+  $('httpsWarn').classList.toggle('hide',window.isSecureContext!==false);
+  const m={wait:['stWait',''],ok:['stOk','ok'],bad:['stBad','bad'],no:['stNo','bad'],try:['stTry','']};
+  setSt('stCam',t(m[P.cam][0]),m[P.cam][1]);$('hCam').classList.toggle('hide',P.cam!=='bad');$('bCam').classList.toggle('hide',P.cam==='ok');
+  const f=P.flash==='ok'?['stFlashOk','ok']:P.flash==='no'?['stFlashNo','bad']:P.flash==='try'?['stTry','']:[P.cam==='ok'?'stWait':'stCamFirst',''];
+  setSt('stFlash',t(f[0]),f[1]);$('bFlash').classList.toggle('hide',P.flash==='ok');
+  setSt('stMot',t(m[P.mot][0]),m[P.mot][1]);$('bMot').classList.toggle('hide',P.mot==='ok'||P.mot==='no')}
+const camStream=()=>navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+async function askCam(){
+  if(!navigator.mediaDevices?.getUserMedia){P.cam='no';renderPerm();return null}
+  P.cam='try';renderPerm();
+  try{const st=await camStream();P.cam='ok';renderPerm();return st}
+  catch(e){P.cam=(e.name==='NotFoundError'||e.name==='OverconstrainedError')?'no':'bad';renderPerm();return null}}
+$('bCam').onclick=async()=>{const st=await askCam();if(st)st.getTracks().forEach(x=>x.stop())};
+$('bFlash').onclick=async()=>{
+  const st=await askCam();if(!st)return;P.flash='try';renderPerm();
+  const tr=st.getVideoTracks()[0];let ok=false;
+  try{const caps=tr.getCapabilities?tr.getCapabilities():{};
+    if(caps.torch){await tr.applyConstraints({advanced:[{torch:true}]});ok=true;await new Promise(r=>setTimeout(r,1200));await tr.applyConstraints({advanced:[{torch:false}]})}}catch(e){ok=false}
+  st.getTracks().forEach(x=>x.stop());P.flash=ok?'ok':'no';renderPerm()};
+$('bMot').onclick=async()=>{
+  if(typeof DeviceMotionEvent==='undefined'){P.mot='no';renderPerm();return}
+  if(typeof DeviceMotionEvent.requestPermission==='function'){
+    try{P.mot=(await DeviceMotionEvent.requestPermission())==='granted'?'ok':'bad'}catch(e){P.mot='bad'}}
+  else{P.mot='try';renderPerm();
+    P.mot=await new Promise(res=>{const h=e=>{const a=e.accelerationIncludingGravity;if(a&&a.x!=null){window.removeEventListener('devicemotion',h);res('ok')}};
+      window.addEventListener('devicemotion',h);setTimeout(()=>{window.removeEventListener('devicemotion',h);res('no')},2000)})}
+  if(P.mot==='ok')store.set('motOk',true);renderPerm()};
+$('pDone').onclick=()=>{store.set('permDone',true);route()};
+$('openPerm').onclick=()=>{store.set('permDone',false);route()};
+try{navigator.permissions?.query({name:'camera'}).then(r=>{const up=()=>{if(r.state==='granted'&&P.cam!=='ok')P.cam='ok';else if(r.state==='denied')P.cam='bad';renderPerm()};up();r.onchange=up}).catch(()=>{})}catch(e){}
+
+/* ---------- ট্যাব ---------- */
+let curTab='heart';
+function show(k){curTab=k;['heart','steps','breath','hist'].forEach(x=>$('t-'+x).classList.toggle('hide',x!==k));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));$('tabTitle').textContent=t('tab_'+k)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+
+/* ---------- হার্টবিট (ক্যামেরা PPG) ---------- */
+const DUR=25,vid=$('vid'),cap=$('cap'),cx=cap.getContext('2d',{willReadFrequently:true}),wave=$('wave'),wx=wave.getContext('2d');
+let stream=null,track=null,running=false,samples=[],t0=0,raf=0,lastBeat=0,lastRes=null;
+function fit(){wave.width=wave.clientWidth*devicePixelRatio;wave.height=wave.clientHeight*devicePixelRatio}
+const ro=new ResizeObserver(fit);ro.observe(wave);
+
+async function startHR(){
+  if(!navigator.mediaDevices?.getUserMedia){$('hStatus').textContent=t('noCam');return}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:320},height:{ideal:240},frameRate:{ideal:30}},audio:false})}
+  catch(e){$('hStatus').textContent=t('camPerm');P.cam=e.name==='NotAllowedError'?'bad':P.cam;return}
+  vid.srcObject=stream;await vid.play();track=stream.getVideoTracks()[0];
+  try{await track.applyConstraints({advanced:[{torch:true}]})}catch(e){}
+  samples=[];t0=performance.now();running=true;$('hBtn').textContent=t('stop');$('bpm').textContent='--';loop()}
+function stopHR(){running=false;cancelAnimationFrame(raf);
+  if(track){try{track.applyConstraints({advanced:[{torch:false}]})}catch(e){}}
+  if(stream)stream.getTracks().forEach(x=>x.stop());stream=null;track=null;$('hBtn').textContent=t('measure');$('prog').style.width='0'}
+$('hBtn').onclick=()=>running?(stopHR(),$('hStatus').textContent=t('stopped')):gate('heart',startHR);
+
+function loop(){if(!running)return;raf=requestAnimationFrame(loop);
+  if(vid.readyState<2)return;
+  cx.drawImage(vid,0,0,40,40);const d=cx.getImageData(0,0,40,40).data;let r=0,g=0;
+  for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1]}r/=1600;g/=1600;
+  const now=performance.now(),finger=r>90&&r>g*1.6;
+  if(!finger){$('hStatus').textContent=t('cover');samples=[];t0=now;$('prog').style.width='0';drawWave([]);return}
+  samples.push({t:(now-t0)/1000,v:r});
+  const el=(now-t0)/1000;$('prog').style.width=Math.min(100,el/DUR*100)+'%';
+  $('hStatus').textContent=el<3?t('still'):t('left')(num(Math.max(0,Math.ceil(DUR-el))));
+  const f=filt(samples.filter(s=>s.t>2));drawWave(f.slice(-150));
+  if(el>8&&Math.floor(el*2)!==Math.floor((el-0.04)*2)){const res=analyze(f.filter(s=>s.t>el-8));if(res)$('bpm').textContent=num(res.bpm)}
+  if(el>=DUR){const res=analyze(f);stopHR();finish(res)}}
+
+/* সিগন্যাল পরিষ্কার: চলমান গড় বাদ, মসৃণ করা, উল্টে দেওয়া (রক্ত এলে লাল কমে) */
+function filt(s){if(s.length<20)return[];const out=[],W=15;
+  for(let i=0;i<s.length;i++){let a=0,n=0;for(let j=Math.max(0,i-W);j<=Math.min(s.length-1,i+W);j++){a+=s[j].v;n++}out.push({t:s[i].t,v:-(s[i].v-a/n)})}
+  return out.map((p,i)=>{let a=0,n=0;for(let j=Math.max(0,i-2);j<=Math.min(out.length-1,i+2);j++){a+=out[j].v;n++}return{t:p.t,v:a/n}})}
+function analyze(f){if(f.length<60)return null;
+  const peaks=[];const mean=f.reduce((a,p)=>a+Math.abs(p.v),0)/f.length;
+  for(let i=2;i<f.length-2;i++){const p=f[i];
+    if(p.v>mean*0.4&&p.v>=f[i-1].v&&p.v>=f[i-2].v&&p.v>f[i+1].v&&p.v>f[i+2].v){
+      if(!peaks.length||p.t-peaks[peaks.length-1]>0.33)peaks.push(p.t)}}
+  const iv=[];for(let i=1;i<peaks.length;i++){const d=peaks[i]-peaks[i-1];if(d>0.33&&d<1.5)iv.push(d)}
+  if(iv.length<4)return null;
+  const med=[...iv].sort((a,b)=>a-b)[iv.length>>1];const good=iv.filter(d=>Math.abs(d-med)<med*0.2);
+  if(good.length<3)return null;
+  const bpm=Math.round(60/med);let ss=0;for(let i=1;i<good.length;i++)ss+=(good[i]-good[i-1])**2;
+  const rmssd=Math.round(Math.sqrt(ss/Math.max(1,good.length-1))*1000);
+  if(peaks[peaks.length-1]!==lastBeat){lastBeat=peaks[peaks.length-1];const h=$('heartIcon');h.classList.add('beat');setTimeout(()=>h.classList.remove('beat'),150)}
+  return{bpm,rmssd,quality:good.length/iv.length}}
+function drawWave(f){const W=wave.width,H=wave.height;wx.clearRect(0,0,W,H);if(f.length<2)return;
+  let mn=Infinity,mx=-Infinity;for(const p of f){mn=Math.min(mn,p.v);mx=Math.max(mx,p.v)}const rg=(mx-mn)||1;
+  wx.strokeStyle='#fff';wx.lineWidth=2.5*devicePixelRatio;wx.lineJoin='round';wx.beginPath();
+  f.forEach((p,i)=>{const x=i/(f.length-1)*W,y=H-((p.v-mn)/rg*0.8+0.1)*H;i?wx.lineTo(x,y):wx.moveTo(x,y)});wx.stroke()}
+const stressOf=r=>t(r>=50?'sLow':r>=25?'sNorm':'sHigh');
+function finish(res){
+  if(!res||res.bpm<40||res.bpm>180||res.quality<0.5){$('bpm').textContent='--';$('hStatus').textContent=t('fail');return}
+  lastRes=res;$('bpm').textContent=num(res.bpm);$('hrv').textContent=num(res.rmssd)+' ms';$('stress').textContent=stressOf(res.rmssd);
+  $('hStatus').textContent=t('done')(t(res.bpm<60?'zLow':res.bpm<=100?'zNorm':'zHigh'));
+  const h=store.get('hist',[]);h.unshift({t:Date.now(),bpm:res.bpm,hrv:res.rmssd});store.set('hist',h.slice(0,50));renderHist()}
+function renderHist(){const h=store.get('hist',[]),lc=LOC[L]||'bn-IN';
+  $('histList').innerHTML=h.length?h.map(x=>{const d=new Date(x.t);
+    return `<div class="row"><div><div>${esc(d.toLocaleDateString(lc,{day:'numeric',month:'short'}))}, ${esc(d.toLocaleTimeString(lc,{hour:'numeric',minute:'2-digit'}))}</div><div class="mute">${t('stressW')}: ${stressOf(Number(x.hrv))} · HRV ${num(Number(x.hrv))} ms</div></div><b>${num(Number(x.bpm))}</b></div>`}).join(''):`<p class="mute">${t('noHist')}</p>`}
+
+/* ---------- হাঁটা (অ্যাক্সেলেরোমিটার) ---------- */
+const GOAL=6000;let counting=false,lp=9.8,avg=9.8,lastStep=0,above=false;
+const getSteps=()=>(store.get('steps',{})[today()]||0);
+function addStep(){const s=store.get('steps',{});s[today()]=(s[today()]||0)+1;store.set('steps',s);renderSteps()}
+function renderSteps(){const n=getSteps();$('stepN').textContent=num(n);$('goalN').textContent=num(GOAL);
+  $('stepArc').style.strokeDashoffset=326.7*(1-Math.min(1,n/GOAL));
+  $('dist').textContent=num((n*0.75/1000).toFixed(2))+' '+t('km');$('kcal').textContent=num(Math.round(n*0.04))}
+function onMotion(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  const m=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);lp=lp*0.8+m*0.2;avg=avg*0.98+lp*0.02;
+  const now=Date.now();
+  if(!above&&lp>avg+1.2&&now-lastStep>300){above=true;lastStep=now;addStep()}
+  else if(above&&lp<avg)above=false}
+const stepsToggle=async()=>{
+  if(counting){window.removeEventListener('devicemotion',onMotion);counting=false;$('sBtn').textContent=t('sStart');$('sNote').textContent=t('sNote');return}
+  if(typeof DeviceMotionEvent==='undefined'){$('sNote').textContent=t('sNo');return}
+  if(typeof DeviceMotionEvent.requestPermission==='function'){try{if(await DeviceMotionEvent.requestPermission()!=='granted'){$('sNote').textContent=t('sPerm');return}}catch(e){$('sNote').textContent=t('sPerm');return}}
+  window.addEventListener('devicemotion',onMotion);counting=true;$('sBtn').textContent=t('sStop');$('sNote').textContent=t('sRun')};
+
+let undoVal=null,undoT=0;
+$('sReset').onclick=()=>{const all=store.get('steps',{});undoVal=all[today()]||0;all[today()]=0;store.set('steps',all);
+  lp=9.8;avg=9.8;above=false;lastStep=Date.now();renderSteps();
+  const u=$('undoBar');u.classList.remove('hide');clearTimeout(undoT);undoT=setTimeout(()=>u.classList.add('hide'),6000)};
+$('sUndo').onclick=()=>{if(undoVal==null)return;const all=store.get('steps',{});all[today()]=(all[today()]||0)+undoVal;store.set('steps',all);
+  undoVal=null;$('undoBar').classList.add('hide');renderSteps()};
+
+/* ---------- শ্বাসের ব্যায়াম ---------- */
+let bTimer=0,bEnd=0;
+const fmtTime=s=>num(Math.floor(s/60))+':'+num(String(s%60).padStart(2,'0'));
+function endBreath(txt){clearInterval(bTimer);bTimer=0;$('orb').classList.remove('big2');$('orbTxt').textContent=txt}
+const breathToggle=()=>{
+  if(bTimer){endBreath(t('ready'));$('bTime').textContent=fmtTime(120);$('bBtn').textContent=t('bStart');return}
+  bEnd=Date.now()+120000;$('bBtn').textContent=t('stop');
+  bTimer=setInterval(()=>{const left=Math.max(0,Math.ceil((bEnd-Date.now())/1000));$('bTime').textContent=fmtTime(left);
+    if(!left){endBreath(t('great'));$('bBtn').textContent=t('again')}},250);cycle()};
+function cycle(){if(!bTimer)return;const o=$('orb');
+  o.style.transitionDuration='4s';o.classList.add('big2');$('orbTxt').textContent=t('inhale');
+  setTimeout(()=>{if(!bTimer)return;o.style.transitionDuration='6s';o.classList.remove('big2');$('orbTxt').textContent=t('exhale');
+    setTimeout(cycle,6000)},4000)}
+$('sBtn').onclick=()=>counting?stepsToggle():gate('steps',stepsToggle);
+$('bBtn').onclick=()=>bTimer?breathToggle():gate('breath',breathToggle);
+
+/* ---------- প্রিমিয়াম, ব্যবহারের সীমা আর বিজ্ঞাপন ---------- */
+const prem=()=>{const p=store.get('premium',null);return p&&p.until>Date.now()?p:null};
+const usedToday=f=>((store.get('use',{})[today()]||{})[f]||0);
+function addUse(f){const all=store.get('use',{}),d=all[today()]||{};d[f]=(d[f]||0)+1;
+  const keep={};keep[today()]=d;store.set('use',keep);return d[f]}
+function renderUses(){const p=prem();
+  [['heart','uHeart'],['steps','uSteps'],['breath','uBreath']].forEach(([f,id])=>{
+    $(id).textContent=p?t('unlim'):t('usesLeft')(num(Math.max(0,CONFIG.freePerDay-usedToday(f))))});
+  $('premChip').classList.toggle('on',!!p);$('premChipT').textContent=t(p?'premOnChip':'prem')}
+function gate(f,run){
+  if(prem())return run();
+  if(usedToday(f)>=CONFIG.freePerDay)return openLimit();
+  const n=addUse(f);renderUses();
+  if(CONFIG.adOnUse.includes(n))showAd(run);else run()}
+
+const M=$('modal');
+function openM(html){$('mBody').innerHTML=html;M.classList.remove('hide');document.body.style.overflow='hidden'}
+function closeM(){M.classList.add('hide');$('mBody').innerHTML='';document.body.style.overflow='';clearInterval(adT)}
+M.addEventListener('click',e=>{if(e.target===M&&!adLock)closeM()});
+function toast(msg){const e=$('toast');e.textContent=msg;e.classList.remove('hide');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.add('hide'),3000)}
+const fmtDate=ms=>new Date(ms).toLocaleDateString(LOC[L]||'bn-IN',{day:'numeric',month:'long',year:'numeric'});
+
+function openPremium(){
+  const p=prem();
+  if(p){openM(`<div class="ptop"><div style="font-size:22px;font-weight:700">${t('premOn')}</div><div style="margin-top:6px">${t('premTill')(esc(fmtDate(p.until)))}</div></div>
+    <ul class="ben"><li>${t('premB1')}</li><li>${t('premB2')}</li></ul><button class="btn" id="mClose">${t('close')}</button>`);
+    $('mClose').onclick=closeM;return}
+  const id=CONFIG.upiId.trim(),ok=/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(id);
+  const link='upi://pay?pa='+encodeURIComponent(id)+'&pn='+encodeURIComponent(CONFIG.payeeName)+'&am='+CONFIG.price+'.00&cu=INR&tn='+encodeURIComponent('Sustho Health Premium');
+  openM(`<div class="ptop"><div style="font-size:20px;font-weight:600">${t('premT')}</div><div class="pr">${L==='bn'?'₹৯':'₹9'}</div><div>${t('premPer')}</div></div>
+    <ul class="ben"><li>${t('premB1')}</li><li>${t('premB2')}</li></ul>
+    <div class="free">${t('freeD')}</div>
+    ${ok?`<a class="btn" href="${esc(link)}">${t('payBtn')}</a><p class="mute" style="text-align:center;margin:6px 0 0">${t('payTo')}: <b>${esc(id)}</b></p>
+      <label for="utr">${t('utrL')}</label><input id="utr" type="text" inputmode="numeric" maxlength="12" placeholder="${t('utrPh')}">
+      <div class="err" id="utrErr"></div><button class="btn" id="actBtn" style="background:var(--teal)">${t('activate')}</button>`
+    :`<p class="free" style="margin-top:12px">${t('payOff')}</p>`}
+    <button class="ghost" id="mClose" style="width:100%;margin-top:10px">${t('later')}</button>`);
+  $('mClose').onclick=closeM;
+  if(ok)$('actBtn').onclick=()=>{const u=$('utr').value.replace(/\D/g,'');
+    if(!/^\d{12}$/.test(u)){$('utrErr').textContent=t('utrErr');return}
+    store.set('premium',{utr:u,at:Date.now(),until:Date.now()+CONFIG.premiumDays*864e5});
+    closeM();renderUses();fillUser();toast(t('premDone'))}}
+
+function openLimit(){
+  openM(`<h2 style="font-size:24px">${t('limT')}</h2><p>${t('limD')}</p>
+    <button class="btn" id="mPrem">${t('getPrem')}</button><button class="ghost" id="mClose" style="width:100%;margin-top:10px">${t('close')}</button>`);
+  $('mPrem').onclick=openPremium;$('mClose').onclick=closeM}
+
+/* বিজ্ঞাপন: আসল বিজ্ঞাপন (যেমন AdSense) চালু হলে #adSlot-এর ভেতরে সেটা বসবে।
+   ততদিন এখানে নিজের প্রিমিয়াম-এর প্রচার দেখায়। */
+let adT=0,adLock=false;
+function showAd(next){
+  let n=CONFIG.adSeconds;adLock=true;
+  openM(`<span class="adtag">${t('adLabel')}</span>
+    <div class="adbox" id="adSlot"><div><svg width="48" height="48" viewBox="0 0 24 24" fill="#d7263d" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+      <div style="font-size:22px;font-weight:700;margin-top:6px">${t('premT')}</div><p style="margin:6px 0 0">${t('house')}</p></div></div>
+    <button class="btn" id="adSkip" disabled style="opacity:.5">${t('adWait')(num(n))}</button>
+    <button class="ghost" id="adPrem" style="width:100%;margin-top:10px">${t('adNo')}</button>`);
+  const b=$('adSkip');
+  adT=setInterval(()=>{n--;if(n>0){b.textContent=t('adWait')(num(n))}else{clearInterval(adT);b.disabled=false;b.style.opacity=1;b.textContent=t('adSkip')}},1000);
+  b.onclick=()=>{adLock=false;closeM();next()};
+  $('adPrem').onclick=()=>{adLock=false;clearInterval(adT);openPremium()}}
+
+$('premChip').onclick=openPremium;
+
+route();
+}
+</script>
+</body>
+</html>
